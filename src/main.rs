@@ -22,7 +22,19 @@ fn main() {
     let password_protected: bool = json["passwordProtected"]
         .as_bool().expect("wasn't able to read \"passwordProtected\" from json");
     println!("password_protected: {}", password_protected);
-    // salt
-    // kdfType
-    // kdfIterations
+    let salt: &str = json["salt"]
+        .as_str().expect("wasn't able to get salt string from json");
+    println!("salt {}", salt);
+    let kdf_type: i64 = json["kdfType"]
+        .as_i64().expect("wasn't able to parse int from kdfType in json");
+    println!("kdf_type: {}", kdf_type);
+    let kdf_iterations: i64 = json["kdfIterations"]
+        .as_i64().expect("wasn't able to parse into from kdfIterations in json");
+    println!("kdf_iterations: {}", kdf_iterations);
+    let enc_key_validation: &str = json["encKeyValidation_DO_NOT_EDIT"]
+        .as_str().expect("wasn't able to parse encKeyValidation_DO_NOT_EDIT in json");
+    println!("enc_key_validation: {}", enc_key_validation);
+    let data : &str = json["data"]
+        .as_str().expect("wasn't able to parse data string in json");
+    println!("data: {}", data);
 }
