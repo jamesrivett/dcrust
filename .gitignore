@@ -29,4 +29,4 @@ rustc-ice-*.txt
 /target
 
 # ignore bitwarden example vaults
-bitwarden*
+bitwarden*.json
